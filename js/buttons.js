@@ -11,20 +11,28 @@ function updateDestinationViewError(destinationId, nextId) {
     const normalView = dest?.view?.normal;
     const smallView = dest?.view?.small;
 
-    const getMissingDataType = view => {
+    const getMissingDataType = (view, viewType) => {
         if (!view) return "表示データ";
 
         const jaMissing = !view.ja || view.ja.data === null;
         const enMissing = !view.en || view.en.data === null;
 
-        if (jaMissing && enMissing) return "日本語・英語の表示データ";
-        if (jaMissing) return "日本語の表示データ";
-        if (enMissing) return "英語の表示データ";
+        if (viewType === "small" || viewType === "normal" && config.destinationLanguageSwitching) {
+            if (jaMissing && enMissing) return "日本語・英語の表示データ";
+            if (jaMissing) return "日本語の表示データ";
+            if (enMissing) return "英語の表示データ";
+        } else {
+            if (jaMissing) {
+                return "表示データ";
+            } else {
+                return null;
+            }
+        }
         return null;
     };
 
-    const normalMissing = getMissingDataType(normalView);
-    const smallMissing = getMissingDataType(smallView);
+    const normalMissing = getMissingDataType(normalView, "normal");
+    const smallMissing = getMissingDataType(smallView, "small");
     const destinationName = getName("destination", destinationId);
 
     if (normalMissing && smallMissing) {
