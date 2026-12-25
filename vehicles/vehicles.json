@@ -1,0 +1,12 @@
+[
+    {
+        "id": "5500",
+        "name": "都営5500形",
+        "config": "vehicles/5500/config.json",
+        "led": "vehicles/5500/led.json",
+        "icons": [
+            "vehicles/5500/icons/icon1.png"
+        ],
+        "site": "vehicles/5500/site.json"
+    }
+]
