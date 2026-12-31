@@ -1,7 +1,8 @@
 {
-    "name": "315系",
+    "name": "都営5500形",
 
-    "explanation": "a",
+    "hasExplanation": true,
+    "explanation": "都営5500形の側面行先表示器の表示（旧ROM含む）を再現しました。種別、行先、次駅をそれぞれ別々に設定することができます。行先と次駅の選択ボタンは、路線名が書かれた部分をクリックすると表示されます。",
 
     "hasType": true,
     "hasDestination": true,
@@ -48,7 +49,11 @@
     "enAhead": false,
     "informationAhead": false,
 
-    "setSwitchingTime": false,
+    "setSwitchingTime": true,
+    "jaTime": 10,
+    "enTime": 3,
+    "infoTime": null,
+    "carNumberTime": null,
 
     "next_normal": false,
     "nextPosition": 16,
